@@ -98,7 +98,7 @@
   <header>
     <p class="brand">MARGE</p>
     <h1>Politique de confidentialité</h1>
-    <p class="updated">Dernière mise à jour : 23 novembre 2026</p>
+    <p class="updated">Dernière mise à jour : 30 novembre 2026</p>
   </header>
 
   <section>
@@ -226,7 +226,7 @@
         <tr>
           <td>Annonces des voyageurs (seulement si tu en fais une) : la ligne, l'arrêt où tu montes et ta direction, l'heure prévue du véhicule, ton choix parmi des réponses fixes (« pas vu », « bondé », « à l'arrêt », « panne à bord ») et un code tiré au hasard par ton iPhone</td>
           <td data-label="Pourquoi">Prévenir les autres voyageurs de ce véhicule, et te permettre d'annuler ton annonce</td>
-          <td data-label="Où elle va">Envoyés au serveur MARGE quand tu touches une réponse. Le serveur garde ton choix, la gare, l'heure, une empreinte non réversible de ce code et une empreinte de ton réseau qui change chaque jour : elles servent seulement à compter une voix par personne et à limiter les abus. Aucun texte libre, aucune position, aucun nom de lieu, aucun identifiant de l'appareil. Les autres voyageurs voient seulement le nombre de voix. Pour afficher les annonces, ton iPhone envoie les véhicules de ton trajet (ligne, arrêts, heure prévue), comme pour les prochains passages. Dire qu'une annonce est fausse envoie seulement cette annonce et ta réponse.</td>
+          <td data-label="Où elle va">Envoyés au serveur MARGE quand tu touches une réponse. Le serveur garde ton choix, la gare, l'heure, la ligne et les gares de ce véhicule (horaires publics), une empreinte non réversible de ce code et une empreinte de ton réseau qui change chaque jour : elles servent seulement à compter une voix par personne et à limiter les abus. Aucun texte libre, aucune position, aucun nom de lieu, aucun identifiant de l'appareil. Les autres voyageurs voient seulement le nombre de voix. Pour afficher les annonces, ton iPhone envoie les véhicules de ton trajet (ligne, arrêts, heure prévue), comme pour les prochains passages. Dire qu'une annonce est fausse envoie seulement cette annonce et ta réponse.</td>
         </tr>
         <tr>
           <td>Notifications</td>
@@ -263,7 +263,7 @@
     <h2>3. Ce qui reste sur ton iPhone, ce qui passe par le serveur, ce qui va chez Île-de-France Mobilités</h2>
 
     <h3>Sur ton iPhone</h3>
-    <p>Tout ce que tu as réglé (domicile, travail, heure, jours, marge, temps pour te préparer, temps jusqu'à ta porte, lignes habituelles), tes lieux gardés, tes 5 derniers lieux cherchés, tes trajets préparés et leurs horaires prévus, le compteur de temps gagné, tes arrivées du mois (avec l'heure vue par ta position si tu as activé « Retenir mes heures d'arrivée »), tes heures de départ si tu as activé « Retenir mes heures de départ », les heures de tes prochains réveils et les fichiers son des alertes parlées si tu les as activés, ton journal de trajet si tu as activé « Garder un journal de mes trajets », la liste des alertes, le dernier trajet affiché sur ton écran verrouillé, et pour le trajet du jour seulement : si tu es parti et si MARGE te croit à bord (d'après ta position, ou d'après l'horaire après « Je suis parti »), pour ne plus t'alerter que de ce trajet. Aucune position n'est gardée. Ces données sont dans l'espace de l'app sur ton téléphone ; l'éditeur n'y a pas accès. Elles suivent la sauvegarde de ton iPhone (iCloud ou ordinateur) si elle est activée, sauf les fichiers son des alertes parlées et le journal de trajet.</p>
+    <p>Tout ce que tu as réglé (domicile, travail, heure, jours, marge, temps pour te préparer, temps jusqu'à ta porte, lignes habituelles), tes lieux gardés, tes 5 derniers lieux cherchés, tes trajets préparés et leurs horaires prévus, le compteur de temps gagné, tes arrivées du mois (avec l'heure vue par ta position si tu as activé « Retenir mes heures d'arrivée »), tes heures de départ si tu as activé « Retenir mes heures de départ », les heures de tes prochains réveils et les fichiers son des alertes parlées si tu les as activés, ton journal de trajet si tu as activé « Garder un journal de mes trajets », la liste des alertes, le dernier trajet affiché sur ton écran verrouillé, la dernière réponse de ton trajet habituel (heures, arrêts et gares, jamais ta position, pour l'afficher dès l'ouverture), et pour le trajet du jour seulement : si tu es parti et si MARGE te croit à bord (d'après ta position, ou d'après l'horaire après « Je suis parti »), pour ne plus t'alerter que de ce trajet. Aucune position n'est gardée. Ces données sont dans l'espace de l'app sur ton téléphone ; l'éditeur n'y a pas accès. Elles suivent la sauvegarde de ton iPhone (iCloud ou ordinateur) si elle est activée, sauf les fichiers son des alertes parlées et le journal de trajet.</p>
     <p>Les notifications s'affichent sur ton écran verrouillé selon tes réglages iOS. Elles peuvent nommer ta destination (« Travail »), tes lignes et tes arrêts. Les alertes de départ (« Pars maintenant », « Dernière chance », celles de tes trajets préparés et de tes rendez-vous) et « Prochain arrêt » peuvent s'afficher pendant un mode Concentration, si tu le permets dans les réglages de l'iPhone.</p>
 
     <h3>Sur le serveur MARGE</h3>
@@ -306,6 +306,9 @@
     <p><strong>Qui le reçoit.</strong> Hetzner héberge ce serveur en Allemagne. Les envois passent par les serveurs d'Apple avec leur jeton : ils contiennent des heures (départ, arrivée, chaque étape), si ces heures sont lues en direct, le numéro dans le trajet de l'étape qui pose problème quand il y en a une (la 2ᵉ étape, par exemple : véhicule qui n'apparaît plus, correspondance à risque, ligne coupée ou perturbée), la fin du suivi (arrivé, ou suivi arrêté) et, pour une alerte, une phrase comme « Correspondance compromise », « Arrivée prévue 2 min après ton heure » ou « Une ligne de ton trajet est coupée », jamais un nom de lieu ni de ligne. Un envoi non remis reste chez Apple 1 heure au plus.</p>
     <p><strong>Comment l'éviter.</strong> Choisis « Seulement app ouverte » à la question posée la première fois, ou coupe « Suivi app fermée » dans Réglages : tu gardes l'écran verrouillé, mis à jour tant que MARGE est ouverte, et tes alertes de départ. Tu peux aussi couper les activités en direct (Réglages de l'iPhone &gt; MARGE) : plus rien ne s'affiche sur l'écran verrouillé et plus aucun nouveau trajet n'est envoyé. Si tu retires un trajet de ton écran verrouillé, le serveur l'efface dès que MARGE ou Apple le lui signale, sinon à la fin du trajet.</p>
     <p><strong>Effacer.</strong> « Effacer mes données » arrête le trajet en cours et demande au serveur de l'effacer aussitôt. Sans réseau à ce moment-là, ou pour un trajet déjà retiré de l'écran verrouillé, il s'efface seul à la fin du trajet.</p>
+
+    <h3>Ce que voit l'éditeur</h3>
+    <p>Pour faire marcher le service et corriger ses défauts, l'éditeur, seul, peut consulter sur le serveur MARGE, dans une page protégée par un mot de passe, ce que ce serveur garde déjà : les trajets suivis app fermée en cours (lignes, noms des arrêts de montée et de descente, heures, marge, nombre d'alertes urgentes envoyées), sans le jeton d'envoi d'Apple ni rien qui dise de quel iPhone ils viennent, et les annonces des voyageurs en cours (véhicule, réponse choisie, nombre de voix), sans les empreintes qui comptent les voix. Il ne cherche pas à savoir qui fait un trajet, ne relie pas les trajets entre eux ni à une personne, et n'en garde aucune copie. Il peut arrêter un trajet suivi (ton écran verrouillé dit alors que le suivi est arrêté) ou retirer une annonce. Il garde 7 jours la liste de ces gestes, sans rien du trajet arrêté. Rien de cette page n'est transmis à quiconque, et les durées de la section 5 ne changent pas.</p>
 
     <h3>Chez Île-de-France Mobilités (plateforme PRIM)</h3>
     <p>Le serveur MARGE, et non ton iPhone, demande à Île-de-France Mobilités, via sa plateforme PRIM :</p>
@@ -358,6 +361,7 @@
       <li><strong>Journal de trajet</strong> (« Garder un journal de mes trajets ») : seulement avec ton accord, donné dans l'app en activant ce réglage et retirable au même endroit (article 6.1.a du RGPD, article 82 de la loi Informatique et Libertés). Il reste sur ton iPhone, sans que l'éditeur y ait accès, et est effacé dès que tu coupes le réglage. MARGE marche quand même sans.</li>
       <li><strong>Trajet envoyé par un lien</strong> : c'est le service que tu demandes en l'envoyant ou en l'ouvrant (article 6.1.b du RGPD). La page lit le lien sur ton appareil seulement, ce qui est strictement nécessaire pour l'ouvrir (article 82 de la loi Informatique et Libertés).</li>
       <li><strong>Annonces des voyageurs</strong> : c'est un service que tu demandes en touchant une réponse (article 6.1.b du RGPD) ; les empreintes qui comptent une voix par personne protègent ce service des abus (intérêt légitime, article 6.1.f). Rien ne part si tu ne touches rien ; MARGE marche quand même sans.</li>
+      <li><strong>Page de l'éditeur</strong> : faire marcher le service, le corriger et retirer les annonces fausses (intérêt légitime, article 6.1.f). Elle ne montre que ce que le serveur garde déjà, aux durées de la section 5.</li>
       <li><strong>Adresse IP vue en transit</strong> : nécessaire pour que la connexion fonctionne et pour protéger le serveur (intérêt légitime, article 6.1.f), sans conservation par MARGE : seule une empreinte non réversible sert à compter les demandes, en mémoire, 24 heures au plus. Quand un navigateur demande la page d'un lien de trajet, l'adresse IP est vue de la même façon, sans être gardée ni comptée.</li>
     </ul>
   </section>
@@ -453,7 +457,7 @@
         </tr>
         <tr>
           <td>Info trafic et données publiques gardées par le serveur</td>
-          <td data-label="Durée">De moins d'une minute à 7 jours selon la donnée ; 30 jours pour la liste des lignes demandées, 8 semaines au plus pour les mesures par ligne, 12 mois pour les messages officiels d'info trafic gardés tels qu'ils ont été publiés, afin de vérifier que MARGE les lit bien ; elles ne contiennent rien sur toi</td>
+          <td data-label="Durée">De moins d'une minute à 7 jours selon la donnée ; 30 jours pour la liste des lignes demandées, 8 semaines au plus pour les mesures par ligne, 12 mois pour les messages officiels d'info trafic gardés tels qu'ils ont été publiés et pour ce que MARGE en a compris, afin de vérifier qu'elle les lit bien ; elles ne contiennent rien sur toi</td>
         </tr>
       </tbody>
     </table>
