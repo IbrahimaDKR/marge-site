@@ -98,7 +98,7 @@
   <header>
     <p class="brand">MARGE</p>
     <h1>Politique de confidentialité</h1>
-    <p class="updated">Dernière mise à jour : 25 décembre 2026</p>
+    <p class="updated">Dernière mise à jour : 26 décembre 2026</p>
   </header>
 
   <section>
@@ -108,11 +108,12 @@
   <section class="summary">
     <h2>En bref</h2>
     <ul>
-      <li>Pas de compte, pas de publicité, pas de mesure d'audience, pas de revente. Un seul identifiant, et seulement si tu actives le suivi app fermée : le jeton d'envoi d'Apple, propre à un trajet et effacé avec lui.</li>
+      <li>Pas de compte, pas de publicité, pas de mesure d'audience, pas de revente. Pas d'identifiant durable : seulement le jeton d'envoi d'Apple si tu actives le suivi app fermée, et des numéros tirés au hasard si tu envoies un lien « Je suis en retard ». Chacun est propre à un trajet et effacé avec lui.</li>
       <li>Tes lieux, ton heure et tes jours sont gardés sur ton iPhone.</li>
       <li>Ta position n'est lue que si tu l'autorises, quand MARGE est ouverte à l'écran, et pendant un trajet suivi même si tu quittes l'app (l'iPhone affiche alors son indicateur bleu). Jamais en arrière-plan en dehors d'un trajet.</li>
       <li>Pour calculer ton trajet, MARGE envoie à son serveur la position de ton domicile et de ton travail <strong>à environ 10 m près</strong> et une heure tirée de ton heure d'arrivée. À 10 m près, c'est pratiquement ton adresse : il faut cette précision pour que le temps de marche jusqu'à l'arrêt soit juste (à 100 m près, il était faux de plusieurs minutes). Le serveur interroge Île-de-France Mobilités, ne garde la réponse que 15 minutes au plus et n'écrit ces positions dans aucun journal.</li>
       <li>Si tu actives le suivi app fermée, ton trajet en cours (lignes, arrêts, heures, sans position ni nom de lieu) reste sur le serveur MARGE jusqu'à la fin du trajet, pour tenir ton écran verrouillé à jour. Sans cette option, le serveur ne suit pas ton trajet.</li>
+      <li>Si tu envoies un lien « Je suis en retard », toute personne qui a ce lien voit ton heure d'arrivée estimée, ton retard et la ligne touchée, puis ton arrivée. Ni ta position, ni ta destination. Le serveur l'efface 30 minutes après ton arrivée, 9 heures après l'envoi au plus.</li>
       <li>Si tu poses une question à MARGE, et seulement après ton accord, le texte de ta question, les noms de tes lieux et les noms des lignes de ton trajet sont lus par une IA : Claude, d'Anthropic. Jamais ta voix, tes adresses ni ta position. Si tu actives en plus « Lire ton écran », ce que montre ton écran (ton trajet, ses arrêts, ses heures) l'est aussi.</li>
       <li>Si tu actives « Enregistrer mes trajets en détail », tes positions pendant tes trajets sont gardées 7 jours sur ton iPhone, et n'en sortent que si tu partages le fichier.</li>
       <li>Si MARGE plante ou se bloque, elle te demande si elle peut envoyer le rapport à l'éditeur. Il ne part qu'avec ton oui (ou si tu as activé « Envoyer les rapports de plantage ») et ne contient que la version de MARGE et d'iOS, le modèle d'iPhone, comment l'app s'est arrêtée (sans le message de l'erreur) et l'endroit du code en cause : ni identifiant, ni position, ni trajet.</li>
@@ -221,6 +222,16 @@
           <td data-label="Où elle va">Dans le lien seulement, que tu envoies toi-même par ta messagerie. Le serveur MARGE ne reçoit pas le trajet : il est écrit après le « # » du lien, la partie qu'un navigateur n'envoie pas. Ni ton nom, ni ton point de départ, ni ta position. Ouvert dans un navigateur, le lien affiche une page du serveur MARGE, qui voit alors l'adresse IP de celui qui l'ouvre et ne la garde pas.</td>
         </tr>
         <tr>
+          <td>Retard ou arrivée dits par un texte (« Envoyer seulement le texte », « Partager mon arrivée ») : ton heure d'arrivée estimée, le jour si ce n'est pas aujourd'hui, si elle vient du direct ou des horaires prévus, et si ton trajet est perturbé</td>
+          <td data-label="Pourquoi">Prévenir quelqu'un</td>
+          <td data-label="Où elle va">Dans le message seulement, que tu envoies toi-même avec l'app de ton choix, sous les règles de cette app. Le serveur MARGE n'en reçoit rien. Ni position, ni lieu, ni ligne.</td>
+        </tr>
+        <tr>
+          <td>Lien « Je suis en retard » (seulement si tu l'envoies, pour ce trajet, à partir de 15 ans) : un numéro et deux clés tirés au hasard, ton heure d'arrivée estimée, celle d'avant quand elle change, l'heure prévue, la ligne touchée et le numéro du message officiel s'il y en a un, l'heure du dernier envoi de ton iPhone, l'heure de ton arrivée ; ton prénom si tu l'écris</td>
+          <td data-label="Pourquoi">Montrer ton heure d'arrivée, à jour, aux personnes que tu préviens</td>
+          <td data-label="Où elle va">Au serveur MARGE (voir section 3), sauf ton prénom, qui est seulement dans le lien, après le « # », et gardé sur ton iPhone pour la fois suivante. Toute personne qui a le lien voit ces informations, sauf les numéros et les clés. Ni position, ni adresse, ni destination.</td>
+        </tr>
+        <tr>
           <td>Horaires prévus de tes trajets (habituel et préparés)</td>
           <td data-label="Pourquoi">Te répondre sans réseau, « d'après les horaires prévus »</td>
           <td data-label="Où elle va">Relevés auprès du serveur (les lignes, l'arrêt où tu montes et celui où tu descends, une heure tirée de ton heure d'arrivée ou de départ, détaillée en section 3 ; aucune position), puis gardés sur ton iPhone jusqu'à l'heure du trajet.</td>
@@ -320,6 +331,24 @@
     <p><strong>Comment l'éviter.</strong> Choisis « Seulement app ouverte » à la question posée la première fois, ou coupe « Suivi app fermée » dans Réglages : tu gardes l'écran verrouillé, mis à jour tant que MARGE est ouverte, et tes alertes de départ. Tu peux aussi couper les activités en direct (Réglages de l'iPhone &gt; MARGE) : plus rien ne s'affiche sur l'écran verrouillé et plus aucun nouveau trajet n'est envoyé. Si tu retires un trajet de ton écran verrouillé, le serveur l'efface dès que MARGE ou Apple le lui signale, sinon à la fin du trajet.</p>
     <p><strong>Effacer.</strong> « Effacer mes données » arrête le trajet en cours et demande au serveur de l'effacer aussitôt. Sans réseau à ce moment-là, ou pour un trajet déjà retiré de l'écran verrouillé, il s'efface seul à la fin du trajet.</p>
 
+    <h3>Le lien « Je suis en retard » (seulement si tu l'envoies)</h3>
+    <p>Quand tu vas être en retard, « Dire que je serai en retard » te laisse deux choix. « Envoyer seulement le texte » écrit un message : rien ne part au serveur MARGE. « Envoyer le lien » ajoute un lien vers une page du serveur MARGE, qui montre ton heure d'arrivée et la met à jour. Rien ne part pour ce lien avant que tu touches ce bouton. Si tu fermes ensuite la fenêtre d'envoi de l'iPhone sans envoyer, le partage est effacé. Ton accord vaut pour ce trajet, ou pour un autre chemin vers le même endroit si tu en changes ; un trajet lancé vers un autre endroit arrête le lien. Personne ne peut lancer ce partage à distance.</p>
+    <p><strong>Ce qui part et reste sur le serveur</strong> :</p>
+    <ul>
+      <li>un numéro et deux clés tirés au hasard, gardés seulement sous forme d'empreintes non réversibles : une clé permet de lire, l'autre, que seul ton iPhone connaît, permet d'écrire ;</li>
+      <li>ton heure d'arrivée estimée, mise à jour quand elle change, celle qu'elle remplace, l'heure de l'envoi et celle du dernier envoi de ton iPhone ;</li>
+      <li>l'heure prévue de ton rendez-vous ;</li>
+      <li>s'il y a une perturbation, la ligne touchée et le numéro du message officiel. Le serveur écrit lui-même le texte du message, à partir de sa copie ;</li>
+      <li>l'heure de ton arrivée, vue par ta position ou confirmée par toi, et si elle est approchée.</li>
+    </ul>
+    <p>Ce qui ne part pas avec ce lien : ta position, tes adresses, ta destination, tes étapes, un identifiant de ton iPhone. Ton heure d'arrivée est calculée avec ta position si tu l'as autorisée. Le serveur ne relie pas ce lien à ton suivi app fermée. Il ne note ni qui ouvre le lien, ni combien de fois.</p>
+    <p><strong>Qui le voit.</strong> Toute personne qui a le lien, même si on le lui a transféré. MARGE ne sait pas à qui tu l'envoies. Une heure qui change et la ligne touchée peuvent donner une idée de ton avancée. Ton arrivée dit que tu es là où tu allais, à qui connaît ce lieu. C'est la raison de l'accord demandé à chaque envoi.</p>
+    <p><strong>Pendant le partage.</strong> Aujourd'hui, la page du trajet et les écrans en route disent « Ton heure d'arrivée est partagée », avec « Arrêter ». Ton écran verrouillé dit « Partagé » si ton trajet y est affiché.</p>
+    <p><strong>Chez la personne qui ouvre le lien.</strong> Une page sans cookie ni mesure d'audience, qui ne garde rien dans le navigateur. Elle demande ton heure au serveur tant qu'elle est affichée. Le serveur voit l'adresse IP le temps de la connexion et ne la garde pas : il compte seulement les demandes avec une empreinte (section 4). Le lien, avec ton prénom, reste dans le message et dans l'historique du navigateur : MARGE ne peut pas l'y effacer. La page propose aussi d'installer MARGE ; MARGE ne compte pas qui touche ce bouton.</p>
+    <p><strong>Combien de temps.</strong> Effacé 30 minutes après ton arrivée, 1 heure après la dernière heure connue si ton iPhone ne donne plus de nouvelles, et dans tous les cas 9 heures après l'envoi. Ton iPhone oublie ce lien en même temps.</p>
+    <p><strong>Limite.</strong> Si MARGE est fermée ou sans réseau, la page garde la dernière heure connue et le dit. Cette heure est une estimation, pas un justificatif de retard.</p>
+    <p><strong>Arrêter, effacer.</strong> « Arrêter » efface tout de suite ces données du serveur si ton iPhone a du réseau, sinon dès que MARGE en retrouve. La page ne montre alors plus rien. « Effacer mes données » fait de même.</p>
+
     <h3>Ce que voit l'éditeur</h3>
     <p>Pour faire marcher le service et corriger ses défauts, l'éditeur, seul, peut consulter sur le serveur MARGE, dans une page protégée par un mot de passe, ce que ce serveur garde déjà : les trajets suivis app fermée en cours (lignes, noms des arrêts de montée et de descente, heures, marge, nombre d'alertes urgentes envoyées), sans le jeton d'envoi d'Apple ni rien qui dise de quel iPhone ils viennent, et les annonces des voyageurs en cours (véhicule, réponse choisie, nombre de voix), sans les empreintes qui comptent les voix. Il ne cherche pas à savoir qui fait un trajet, ne relie pas les trajets entre eux ni à une personne, et n'en garde aucune copie. Il peut arrêter un trajet suivi (ton écran verrouillé dit alors que le suivi est arrêté) ou retirer une annonce. Il garde 7 jours la liste de ces gestes, sans rien du trajet arrêté. Rien de cette page n'est transmis à quiconque, et les durées de la section 5 ne changent pas.</p>
 
@@ -375,12 +404,13 @@
       <li><strong>Journal de trajet</strong> (« Garder un journal de mes trajets ») : seulement avec ton accord, donné dans l'app en activant ce réglage et retirable au même endroit (article 6.1.a du RGPD, article 82 de la loi Informatique et Libertés). Il reste sur ton iPhone, sans que l'éditeur y ait accès, et est effacé dès que tu coupes le réglage. MARGE marche quand même sans.</li>
       <li><strong>Enregistrement de tes trajets</strong> (« Enregistrer mes trajets en détail ») : seulement avec ton accord, donné dans l'app en activant ce réglage et retirable au même endroit (article 6.1.a du RGPD, article 82 de la loi Informatique et Libertés). Il reste sur ton iPhone, sans que l'éditeur y ait accès sauf si tu lui partages le fichier, et est effacé dès que tu coupes le réglage. MARGE marche quand même sans.</li>
       <li><strong>Trajet envoyé par un lien</strong> : c'est le service que tu demandes en l'envoyant ou en l'ouvrant (article 6.1.b du RGPD). La page lit le lien sur ton appareil seulement, ce qui est strictement nécessaire pour l'ouvrir (article 82 de la loi Informatique et Libertés).</li>
+      <li><strong>Lien « Je suis en retard »</strong> : seulement avec ton accord, donné à chaque envoi en touchant « Envoyer le lien » et retiré à tout moment avec « Arrêter » (article 6.1.a du RGPD). MARGE marche quand même sans.</li>
       <li><strong>Annonces des voyageurs</strong> : c'est un service que tu demandes en touchant une réponse (article 6.1.b du RGPD) ; les empreintes qui comptent une voix par personne protègent ce service des abus (intérêt légitime, article 6.1.f). Rien ne part si tu ne touches rien ; MARGE marche quand même sans.</li>
       <li><strong>Temps d'ouverture</strong> : mesurer la lenteur de l'app pour la corriger (intérêt légitime, article 6.1.f du RGPD). Ils restent sur ton iPhone, sans que l'éditeur y ait accès, 7 jours au plus.</li>
       <li><strong>Rapports de plantage</strong> : seulement avec ton accord, donné dans l'app après le plantage ou en activant « Envoyer les rapports de plantage », et retirable au même endroit (article 6.1.a du RGPD, article 82 de la loi Informatique et Libertés). Sans lui, rien ne part ; MARGE marche quand même.</li>
       <li><strong>Totaux du serveur</strong> (nombre de recherches, de questions, de suivis, d'erreurs) : faire marcher le service et le dimensionner (intérêt légitime, article 6.1.f). Ce sont des totaux sans donnée personnelle.</li>
       <li><strong>Page de l'éditeur</strong> : faire marcher le service, le corriger et retirer les annonces fausses (intérêt légitime, article 6.1.f). Elle ne montre que ce que le serveur garde déjà, aux durées de la section 5.</li>
-      <li><strong>Adresse IP vue en transit</strong> : nécessaire pour que la connexion fonctionne et pour protéger le serveur (intérêt légitime, article 6.1.f), sans conservation par MARGE : seule une empreinte non réversible sert à compter les demandes, en mémoire, 24 heures au plus. Quand un navigateur demande la page d'un lien de trajet, l'adresse IP est vue de la même façon, sans être gardée ni comptée.</li>
+      <li><strong>Adresse IP vue en transit</strong> : nécessaire pour que la connexion fonctionne et pour protéger le serveur (intérêt légitime, article 6.1.f), sans conservation par MARGE : seule une empreinte non réversible sert à compter les demandes, en mémoire, 24 heures au plus. Quand un navigateur demande la page d'un lien de trajet, l'adresse IP est vue de la même façon, sans être gardée ni comptée. La page d'un lien « Je suis en retard » interroge le serveur : ses demandes sont comptées avec cette même empreinte.</li>
     </ul>
   </section>
 
@@ -470,6 +500,14 @@
           <td data-label="Durée">Environ 10 minutes après l'arrivée prévue (retard annoncé compris), 30 minutes si Apple ne répond pas, 9 heures au plus. Un suivi arrêté laisse 10 minutes une empreinte de son numéro et l'ordre de l'arrêt, sans rien du trajet</td>
         </tr>
         <tr>
+          <td>Lien « Je suis en retard », sur le serveur</td>
+          <td data-label="Durée">30 minutes après ton arrivée ; 1 heure après la dernière heure connue si ton iPhone ne donne plus de nouvelles ; 9 heures après l'envoi au plus. « Arrêter » l'efface tout de suite</td>
+        </tr>
+        <tr>
+          <td>Lien « Je suis en retard », sur ton iPhone : ses numéros, la dernière heure envoyée et le lieu où tu vas, qui ne part pas</td>
+          <td data-label="Durée">Aussi longtemps que sur le serveur. Ton prénom et le oui donné pour les 15 ans restent pour la fois suivante, jusqu'à ce que tu effaces tes données</td>
+        </tr>
+        <tr>
           <td>Annonces des voyageurs, sur le serveur</td>
           <td data-label="Durée">Chaque annonce s'efface d'elle-même : de 20 minutes à 1 h 30 au plus selon son type et l'heure du véhicule. Sur ton iPhone, tes annonces jusqu'à leur fin ; les véhicules dont tu as dit qu'ils étaient passés ou dont tu as parlé, jusqu'à 2 heures après leur heure prévue ; les 50 dernières annonces que tu as dites fausses, jusqu'à ce que tu effaces tes données</td>
         </tr>
@@ -525,6 +563,7 @@
       <li><strong>Île-de-France Mobilités</strong> (plateforme PRIM), pour les horaires, les prochains passages et l'info trafic, comme décrit en section 3.</li>
       <li><strong>Apple</strong>, pour la recherche d'adresse, la carte, les temps de marche et de vélo du plan B Vélib', les notifications, l'acheminement des mises à jour du suivi app fermée et la sauvegarde.</li>
       <li><strong>Anthropic</strong> (Anthropic Ireland, Limited, avec Anthropic, PBC, aux États-Unis), qui agit pour le compte de l'éditeur, pour comprendre les questions posées à MARGE et lire les messages publics d'info trafic, comme décrit en section 3.</li>
+      <li><strong>Les personnes qui ont ton lien « Je suis en retard »</strong>, si tu en envoies un : ce que la page montre, décrit en section 3.</li>
     </ul>
     <p>Personne d'autre. Pas de régie publicitaire, pas d'outil de mesure d'audience, pas de courtier en données, pas de revente.</p>
   </section>
@@ -547,9 +586,9 @@
     <p>En pratique :</p>
     <ul>
       <li><strong>Voir et corriger</strong> : tout est dans l'app (Trajet habituel, Réglages). « Ton mois » montre le compte et l'heure de tes retards ; l'heure des jours à l'heure n'est pas affichée. Une heure vue par ta position ne se corrige pas une à une : couper « Retenir mes heures d'arrivée » les efface toutes.</li>
-      <li><strong>Retirer un accord</strong> : coupe « Retenir mes heures de départ » (Réglages) ou « Retenir mes heures d'arrivée » (« Ton mois ») : ces heures sont effacées aussitôt. Coupe « Apprendre mon allure de marche » (Réglages) : les allures gardées sont effacées aussitôt. Coupe « Garder un journal de mes trajets » ou « Enregistrer mes trajets en détail » (Réglages) : le journal ou l'enregistrement est effacé aussitôt.</li>
-      <li><strong>Effacer</strong> : Réglages &gt; Effacer mes données. Cela efface tes lieux, ton heure, tes jours, ta marge, ton temps jusqu'à ta porte, tes lignes, ton compteur, tes arrivées du mois (avec les heures vues par ta position ; le réglage revient éteint), tes heures de départ, tes allures de marche (le réglage revient éteint), tes temps d'ouverture, ton journal de trajet, l'enregistrement de tes trajets, tes annonces (celles pas encore effacées sont reprises sur le serveur si ton iPhone a du réseau ; un « Cette annonce est fausse » déjà envoyé ne l'est pas), les rapports de plantage en attente (le réglage revient éteint), le dernier trajet affiché, les alertes prévues, les notifications déjà affichées et les fichiers son des alertes parlées, retire les réveils, arrête le trajet en cours et demande au serveur de l'effacer. Supprimer l'app efface aussi tout ce qu'elle garde sur ton iPhone, mais pas ce trajet sur le serveur, qui s'efface seul à la fin du trajet. Un rapport de plantage déjà envoyé ne contient rien qui permette de le relier à toi : l'éditeur ne peut donc pas le retrouver seul. Si tu lui écris le jour de l'envoi, ton modèle d'iPhone et ta version de MARGE, il effacera les rapports qui correspondent ; sinon, il s'efface seul au bout de 90 jours.</li>
-      <li><strong>Sur le serveur</strong> : il ne garde ni ton nom ni ton adresse IP, et ne peut pas retrouver tes données à partir de ton nom ou de ton e-mail. Il ne garde que ses réponses en cache, 20 minutes au plus (30 pour des horaires publics entre deux arrêts), le compteur de demandes de ton appareil (une empreinte non réversible, 24 heures au plus) et, si tu as activé le suivi app fermée, le trajet en cours, sous un numéro que seul ton iPhone connaît. Tout disparaît seul aux durées de la section 5. « Effacer mes données » efface tout de suite le trajet en cours, si ton iPhone a du réseau.</li>
+      <li><strong>Retirer un accord</strong> : coupe « Retenir mes heures de départ » (Réglages) ou « Retenir mes heures d'arrivée » (« Ton mois ») : ces heures sont effacées aussitôt. Coupe « Apprendre mon allure de marche » (Réglages) : les allures gardées sont effacées aussitôt. Coupe « Garder un journal de mes trajets » ou « Enregistrer mes trajets en détail » (Réglages) : le journal ou l'enregistrement est effacé aussitôt. Touche « Arrêter » : ton lien « Je suis en retard » ne montre plus rien.</li>
+      <li><strong>Effacer</strong> : Réglages &gt; Effacer mes données. Cela efface tes lieux, ton heure, tes jours, ta marge, ton temps jusqu'à ta porte, tes lignes, ton compteur, tes arrivées du mois (avec les heures vues par ta position ; le réglage revient éteint), tes heures de départ, tes allures de marche (le réglage revient éteint), tes temps d'ouverture, ton journal de trajet, l'enregistrement de tes trajets, tes annonces (celles pas encore effacées sont reprises sur le serveur si ton iPhone a du réseau ; un « Cette annonce est fausse » déjà envoyé ne l'est pas), les rapports de plantage en attente (le réglage revient éteint), le dernier trajet affiché, les alertes prévues, les notifications déjà affichées et les fichiers son des alertes parlées, retire les réveils, arrête le trajet en cours et demande au serveur de l'effacer, et arrête ton lien « Je suis en retard ». Supprimer l'app efface aussi tout ce qu'elle garde sur ton iPhone, mais pas ce trajet ni ce lien sur le serveur, qui s'effacent seuls (section 5). Un rapport de plantage déjà envoyé ne contient rien qui permette de le relier à toi : l'éditeur ne peut donc pas le retrouver seul. Si tu lui écris le jour de l'envoi, ton modèle d'iPhone et ta version de MARGE, il effacera les rapports qui correspondent ; sinon, il s'efface seul au bout de 90 jours.</li>
+      <li><strong>Sur le serveur</strong> : il ne garde ni ton nom ni ton adresse IP, et ne peut pas retrouver tes données à partir de ton nom ou de ton e-mail. Il ne garde que ses réponses en cache, 20 minutes au plus (30 pour des horaires publics entre deux arrêts), le compteur de demandes de ton appareil (une empreinte non réversible, 24 heures au plus) et, si tu as activé le suivi app fermée, le trajet en cours, sous un numéro que seul ton iPhone connaît ; si tu envoies un lien « Je suis en retard », ce qu'il montre, sous un numéro que seuls ton iPhone et le lien connaissent. Tout disparaît seul aux durées de la section 5. « Effacer mes données » efface tout de suite le trajet en cours et ce lien, si ton iPhone a du réseau.</li>
       <li><strong>Chez Anthropic</strong> : ces textes ne sont reliés ni à un compte ni à un appareil : MARGE ne peut pas les retrouver pour toi, et « Effacer mes données » ne les atteint pas. Ils s'effacent seuls sous 30 jours (jusqu'à 2 ans s'ils sont signalés pour abus).</li>
       <li><strong>Pour toute question ou demande</strong> : écris à <a href="mailto:dioufibrahima02@gmail.com">dioufibrahima02@gmail.com</a>. Réponse sous un mois.</li>
     </ul>
@@ -558,6 +597,7 @@
   <section id="mineurs">
     <h2>10. Mineurs</h2>
     <p>MARGE ne demande pas ton âge et ne s'adresse pas spécialement aux enfants. Elle peut servir pour aller au collège ou au lycée. Si tu as moins de 15 ans, parles-en avec un parent avant de l'utiliser.</p>
+    <p>Le lien « Je suis en retard » est réservé aux personnes de 15 ans et plus : MARGE te demande de le dire la première fois. Avant 15 ans, la loi demande aussi l'accord d'un parent (article 45 de la loi Informatique et Libertés), que MARGE ne peut pas recueillir. « Envoyer seulement le texte » reste possible.</p>
   </section>
 
   <section id="reclamation">
